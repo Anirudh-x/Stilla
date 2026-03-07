@@ -9,7 +9,7 @@ export default function Index() {
         alignItems: "center",
       }}
     >
-      <Text>Stilla</Text>
+      <Text>Home Page</Text>
     </View>
   );
 }
