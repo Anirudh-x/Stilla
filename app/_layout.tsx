@@ -8,7 +8,7 @@ function RootLayoutWithAuth() {
   if (!isLoaded) {
     return null
   }
-  
+
   return (
     <Stack>
       <Stack.Protected guard={isSignedIn}>
@@ -16,7 +16,7 @@ function RootLayoutWithAuth() {
       </Stack.Protected>
 
       <Stack.Protected guard={!isSignedIn}>
-        <Stack.Screen name="(public)" />
+        <Stack.Screen name="(public)" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
   )
