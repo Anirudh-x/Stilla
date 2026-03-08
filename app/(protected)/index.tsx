@@ -1,27 +1,84 @@
 
+import ParallaxScrollView, {blurhash} from "@/components/ParallaxScrollView";
 import { sessions } from "@/utils/sessions";
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { Pressable, Text, ScrollView } from "react-native";
+import { Pressable, Text, ScrollView, StyleSheet, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
 
   return (
-    <>
-      <ScrollView contentInsetAdjustmentBehavior="automatic">
+    <ParallaxScrollView>
+      <Text style={styles.title}>Explore Session</Text>
+      <ScrollView
+        contentContainerStyle={{
+          paddingLeft: 16,
+          gap: 16,
+        }}
+        horizontal
+        contentInsetAdjustmentBehavior="automatic"
+        showsHorizontalScrollIndicator={false}
+      >
         {sessions.map((session) => (
-          <Pressable 
-            key={session.id} 
-            style={{ borderWidth: 1, padding: 16, marginVertical: 6 }}
+          <Pressable
+            key={session.id}
+            style={styles.sessionContainer}
             onPress={() => router.navigate({
               pathname: "/session",
-              params: {sessionId: session.id}
+              params: { sessionId: session.id }
             })}
           >
-            <Text>{session.title}</Text>
+            <Image
+              source={session.image}
+              style={styles.sessionImage}
+              contentFit="cover"
+              transition={1000}
+              placeholder={{ blurhash }}
+            />
+
+            <View
+              style={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                experimental_backgroundImage: "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.5))",
+                borderRadius: 16,
+              }}
+            >
+              <Text style={styles.sessionTitle}>{session.title}</Text>
+            </View>
           </Pressable>
         ))}
       </ScrollView>
-    </>
+
+      <Text style={styles.title}>Recents</Text>
+    </ParallaxScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    padding: 16,
+  },
+  sessionContainer: {
+    position: "relative",
+  },
+  sessionImage: {
+    width: 250,
+    height: 140,
+    borderRadius: 16,
+    overflow: "hidden"
+  },
+  sessionTitle: {
+    position: "absolute",
+    width: "100%",
+    bottom: 16,
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    color: "white",
+  },
+});
