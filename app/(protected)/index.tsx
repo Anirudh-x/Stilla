@@ -1,12 +1,15 @@
 
 import ParallaxScrollView, {blurhash} from "@/components/ParallaxScrollView";
+import { Session } from "@/utils/appwrite";
 import { sessions } from "@/utils/sessions";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { Pressable, Text, ScrollView, StyleSheet, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
+  const [sessionHistory, setSessionHistory] = useState<Session[]>([])
 
   return (
     <ParallaxScrollView>
